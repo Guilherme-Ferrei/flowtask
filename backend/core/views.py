@@ -134,7 +134,7 @@ class OrganizationViewSet(viewsets.ModelViewSet):
     @action(
         detail=True,
         methods=["patch", "delete"],
-        url_path=r"members/(?P<member_id>[^/.]+)",
+        url_path=r"members/(?P<member_id>\d+)",
     )
     @transaction.atomic
     def member(self, request, pk=None, member_id=None):

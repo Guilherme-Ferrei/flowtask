@@ -63,6 +63,7 @@ def test_weak_password_and_anonymous_denied():
         == 400
     )
     assert client.get("/api/projects/").status_code == 401
+    assert client.get("/api/organizations/not-a-uuid/").status_code == 401
     assert client.get("/api/docs/").status_code == 200
     assert client.get("/api/schema/").status_code == 200
 
@@ -118,6 +119,7 @@ def test_password_recovery_one_time(setup_data):
 def test_org_and_member_permissions(setup_data):
     d = setup_data
     client = d["client"]
+    assert client.get("/api/analytics/?organization=invalid").status_code == 400
     assert client.get(f"/api/organizations/{d['other_org'].id}/").status_code == 404
     response = client.post("/api/organizations/", {"name": "Nova"})
     assert response.status_code == 201
