@@ -6,6 +6,7 @@ import {
   Outlet,
   Route,
   Routes,
+  useLocation,
 } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
@@ -41,12 +42,17 @@ if (localStorage.getItem("flowtask.theme") === "dark")
   document.documentElement.classList.add("dark");
 function Guard() {
   const { user, ready } = useSession();
+  const location = useLocation();
   return !ready ? (
     <Loading />
   ) : user ? (
     <Outlet />
   ) : (
-    <Navigate to="/login" replace />
+    <Navigate
+      to="/login"
+      state={{ from: location.pathname + location.search }}
+      replace
+    />
   );
 }
 export function App() {

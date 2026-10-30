@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  Navigate,
+  useNavigate,
+  useSearchParams,
+  useLocation,
+} from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -17,19 +23,26 @@ type Values = z.infer<typeof schema>;
 export function AuthPage({ registering = false }: { registering?: boolean }) {
   const { user, login } = useSession();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from =
+    typeof location.state?.from === "string" &&
+    location.state.from.startsWith("/") &&
+    !location.state.from.startsWith("//")
+      ? location.state.from
+      : "/";
   const [error, setError] = useState("");
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<Values>({ resolver: zodResolver(schema) });
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to={from} replace />;
   const submit = async (values: Values) => {
     setError("");
     try {
       if (registering) await post("/auth/register/", values);
       await login(values.email, values.password);
-      navigate("/");
+      navigate(from);
     } catch (error) {
       setError((error as Error).message);
     }
@@ -130,7 +143,10 @@ export function AuthPage({ registering = false }: { registering?: boolean }) {
           </form>
           <p className="auth-switch">
             {registering ? "Já tem uma conta?" : "Novo por aqui?"}{" "}
-            <Link to={registering ? "/login" : "/register"}>
+            <Link
+              to={registering ? "/login" : "/register"}
+              state={location.state}
+            >
               {registering ? "Entrar" : "Criar uma conta"}
             </Link>
           </p>

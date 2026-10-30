@@ -433,7 +433,7 @@ export function Notifications() {
   );
 }
 export function Profile() {
-  const { user } = useSession();
+  const { user, updateUser } = useSession();
   const [busy, setBusy] = useState(false);
   const query = useQuery({
     queryKey: ["profile"],
@@ -464,10 +464,11 @@ export function Profile() {
             e.preventDefault();
             setBusy(true);
             try {
-              await patch(
+              const updated = await patch<User>(
                 "/auth/me/",
                 Object.fromEntries(new FormData(e.currentTarget)),
               );
+              updateUser(updated);
               await client.invalidateQueries();
               toast.success("Perfil atualizado");
             } catch (error) {

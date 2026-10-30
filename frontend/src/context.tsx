@@ -17,6 +17,7 @@ import {
 import type { Org, User } from "./lib/types";
 type Session = {
   user: User | null;
+  updateUser: (user: User) => void;
   ready: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -87,6 +88,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     <Context.Provider
       value={{
         user,
+        updateUser: setUser,
         ready,
         login,
         logout,

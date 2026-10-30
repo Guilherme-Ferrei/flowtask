@@ -2,10 +2,15 @@ name: Validate FlowTask
 on:
   push:
     branches: [main, feature/initial-fullstack-implementation]
+    paths-ignore: ['**/*.md', LICENSE]
   pull_request:
     branches: [main]
+    paths-ignore: ['**/*.md', LICENSE]
 permissions:
   contents: read
+concurrency:
+  group: flowtask-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 jobs:
   backend:
     runs-on: ubuntu-latest
