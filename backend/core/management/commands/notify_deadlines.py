@@ -3,7 +3,7 @@ from core.services import deadline_notifications
 
 
 class Command(BaseCommand):
-    help = 'Cria notificações idempotentes de prazos próximos e atrasos.'
+    help = "Cria notificações idempotentes de prazos próximos e atrasos."
 
     def handle(self, *args, **options):
-        self.stdout.write(f'{deadline_notifications()} notificações criadas')
+        self.stdout.write(f"{deadline_notifications()} notificações criadas")
