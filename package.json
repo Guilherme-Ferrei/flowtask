@@ -1,0 +1,16 @@
+{
+  "name": "flowtask",
+  "version": "1.0.0",
+  "private": true,
+  "description": "React, Vite, Django and PostgreSQL project management platform",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend test",
+    "lint": "npm --prefix frontend run lint"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs"
+}
