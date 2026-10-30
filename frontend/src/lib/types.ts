@@ -82,6 +82,10 @@ export type Analytics = {
   overdue_tasks: number;
   average_completion_hours: number;
   weekly_productivity: { week: string; count: number }[];
-  by_assignee: { assignee__name: string | null; count: number }[];
+  by_assignee: {
+    assignee_id: string | null;
+    assignee__name: string | null;
+    count: number;
+  }[];
   bottlenecks: { column__name: string; count: number }[];
 };

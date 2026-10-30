@@ -618,7 +618,9 @@ def analytics(request):
         .order_by("week")
     )
     distribution = (
-        tasks.values("assignee__name").annotate(count=Count("id")).order_by("-count")
+        tasks.values("assignee_id", "assignee__name")
+        .annotate(count=Count("id"))
+        .order_by("-count")
     )
     bottlenecks = (
         tasks.filter(completed_at__isnull=True)

@@ -356,10 +356,12 @@ def test_attachments_validate_and_require_membership(setup_data, settings, tmp_p
 
 def test_real_analytics_and_deadline_idempotence(setup_data):
     d = setup_data
+    d["admin"].name = d["member"].name
+    d["admin"].save(update_fields=["name"])
     create_task(
         d, due_date=timezone.localdate() - timedelta(days=2), assignee=d["member"]
     )
-    done = create_task(d, completed_at=timezone.now())
+    done = create_task(d, completed_at=timezone.now(), assignee=d["admin"])
     Task.objects.filter(id=done.id).update(
         created_at=timezone.now() - timedelta(hours=24)
     )
@@ -370,6 +372,11 @@ def test_real_analytics_and_deadline_idempotence(setup_data):
     assert response.data["completed_tasks"] == 1
     assert 23 < response.data["average_completion_hours"] < 25
     assert response.data["total_tasks"] == 2
+    assert len(response.data["by_assignee"]) == 2
+    assert {row["assignee_id"] for row in response.data["by_assignee"]} == {
+        d["admin"].id,
+        d["member"].id,
+    }
     assert (
         d["client"].get(f"/api/analytics/?organization={d['other_org'].id}").status_code
         == 403

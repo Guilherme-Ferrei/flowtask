@@ -351,7 +351,7 @@ export function Dashboard() {
         <div className="assignee-list">
           {a.by_assignee.length ? (
             a.by_assignee.map((item) => (
-              <div key={item.assignee__name || "none"}>
+              <div key={item.assignee_id || "none"}>
                 <span className="avatar small">
                   {item.assignee__name?.slice(0, 2).toUpperCase() || "–"}
                 </span>
