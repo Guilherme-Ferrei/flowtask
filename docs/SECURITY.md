@@ -10,6 +10,7 @@
 - SQL parametrizado pelo ORM, validação DRF, checks e FKs no banco; gravações concorrentes de tarefas e quadro são transacionais.
 - Limite de 5 MB por anexo; extensão e conteúdo verificados, nomes de armazenamento aleatórios, diretório privado. Downloads exigem autorização e usam Content-Disposition attachment e nosniff. Executáveis e HTML não são aceitos.
 - CORS com lista explícita, ALLOWED_HOSTS, headers de segurança e CSP no frontend Nginx. Nenhum segredo é incluído na imagem frontend.
+- A página Swagger tem política CSP própria para carregar a distribuição oficial de jsDelivr; a aplicação principal restringe scripts à própria origem.
 - Logs JSON não registram corpos de requisição, senhas ou tokens. `.env`, uploads, banco e ferramentas locais são ignorados pelo Git.
 
 ## Limitações que precisam ser consideradas antes de produção
